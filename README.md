@@ -8,6 +8,21 @@
 
 It is a complete, self-contained browser game: plain static files under `game/`, no build step, no network, keyboard and mouse. The in-game title screen carries the full how-to-play. A breadth-first solver over the game's own word lists deals every puzzle, so each climb is guaranteed finishable and par is always the true shortest route.
 
+## How it is built
+
+Plain ES modules under `game/src/`, one job each:
+
+- `words.js` — the dictionary (common 3- and 4-letter words) every rung is validated against
+- `ladder.js` — neighbours, the breadth-first solver, and the puzzle picker (par = shortest climb)
+- `state.js` — the whole game as a DOM-free state machine: screens, drafts, cracks, swaps, hints, scoring
+- `render.js` — all canvas drawing: the dusk cliff, the ladder, tiles, the climber, four screens
+- `input.js` — keyboard and pointer, resolved against the renderer's hit zones
+- `sound.js` — synthesized WebAudio blips; no audio files
+- `shots.js` — the deterministic `?shot=` scenes the screenshots in `screenshots/` were captured from
+- `config.js`, `random.js`, `main.js` — tuning and palette, the seeded RNG, and boot
+
+`main.ts` at the root is the make.fun hand-in: it copies `game/` and `screenshots/` to the output and writes `dossier.json` with the vendored `vendor/makefun-game.ts` library, exactly as the bounty kit prescribes.
+
 ## Run it
 
 ```sh
